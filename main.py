@@ -1,17 +1,18 @@
-import os
+"""Negotiating With the Kettle: a 3 PM refill text from an empty mug."""
 
 LINE = (
-    "It's 3pm, I'm empty, and the kettle just offered me a job "
-    "\u2014 refill me before I accept and start telling it your "
-    "meeting secrets."
+    "3 PM. It's me, your mug. I'm empty, the kettle's right there, and I've "
+    "been negotiating with it for an hour. Refill me before I start unionizing."
 )
 
 
-def main():
-    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(output_dir, exist_ok=True)
-    with open(os.path.join(output_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(LINE + "\n")
+def main() -> None:
+    try:
+        with open("/output/entry.txt", "w", encoding="utf-8") as f:
+            f.write(LINE)
+    except OSError:
+        with open("entry.txt", "w", encoding="utf-8") as f:
+            f.write(LINE)
 
 
 if __name__ == "__main__":
